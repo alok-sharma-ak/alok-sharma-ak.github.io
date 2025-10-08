@@ -5,7 +5,6 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Allow this job to clone the repo and create a page deployment
 permissions:
   contents: read
   pages: write
@@ -21,22 +20,24 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: "20" # Specify the version of Node.js you want
+          node-version: "20"
 
       - name: Install pnpm
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "7.0.0" # Specify the version of pnpm to install
 
       - name: Install dependencies with pnpm
         run: pnpm install
 
       - name: Build the site
-        run: pnpm run build # Adjust if you use a different script for building
+        run: pnpm run build
 
       - name: Upload the site to GitHub Pages
         uses: withastro/action@v3
         # You can uncomment and modify the `path` if needed
         # with:
-        # path: .  # The root location of your Astro project inside the repository.
+        # path: .
 
   deploy:
     needs: build
